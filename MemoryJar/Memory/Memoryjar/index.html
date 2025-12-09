@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cute Aesthetic Webpage</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/a2e0e9f6c1.js" crossorigin="anonymous"></script>
+
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; font-family: 'Dancing Script', cursive; }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: all 0.5s ease;
+    background-size: cover;
+    background-position: center;
+  }
+  .container {
+    background: rgba(255,255,255,0.9);
+    padding: 40px 60px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  }
+  h1.hello { font-family: 'Cinzel Decorative', serif; font-size: 50px; color: #4a6e44; margin-bottom: 15px; }
+  p.quote { font-size: 20px; color: #3e5b3a; margin-bottom: 35px; }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .cute-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #6b8e4a;
+    color: white;
+    padding: 14px 28px;
+    border-radius: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    border: none;
+    transition: all 0.3s ease;
+  }
+  .cute-btn:hover { background-color: #4a6e33; cursor: pointer; transform: translateY(-3px); }
+  .cute-btn i { font-size: 22px; }
+
+  .theme-selector {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<select id="themeSelector" class="theme-selector">
+  <option value="floral">🌸Floral Watercolor</option>
+  <option value="frog">🐸 Frog Green</option>
+  <option value="purple">💜 Purple Butterflies</option>
+  <option value="brown">🤎 Brown Boho</option>
+</select>
+
+<div class="container">
+  <h1 class="hello">Hello</h1>
+  <p class="quote">✧ A little progress each day adds up to big results ✧</p>
+
+  <div class="buttons">
+    
+   
+    <button class="cute-btn" onclick="window.location.href='http://127.0.0.1:5500/Memoryjar/home.html'">
+      <i class="fa-solid fa-book-heart"></i> Memories
+    </button>
+    <button class="cute-btn" onclick="window.location.href='http://127.0.0.1:5500/Memoryjar/index5.html'">
+      <i class="fa-solid fa-book-heart"></i> Planner
+    </button>
+    <button class="cute-btn" onclick="window.location.href='http://127.0.0.1:5500/Memoryjar/calm.html'">
+      <i class="fa-solid fa-book-heart"></i> Serenity
+    </button>
+    <button class="cute-btn" onclick="window.location.href='http://127.0.0.1:5500/Memoryjar/game.html'">
+      <i class="fa-solid fa-book-heart"></i> Bakery
+    </button>
+  </div>
+</div>
+
+<script>
+const themes = {
+  floral: "url('https://marketplace.canva.com/EAFlbrs1WbA/1/0/1600w/canva-red-and-blue-colorful-botanical-watercolor-desktop-wallpaper-XtT0rsEk4sM.jpg')",
+  frog: "url('https://marketplace.canva.com/EAFMZO25Fds/1/0/800w/canva-green-playful-frog-desktop-wallpaper-teqncz568c8.jpg')",
+  purple: "url('https://marketplace.canva.com/EAGpjxTMb-8/1/0/1600w/canva-white-%26-purple-illustrative-butterflies-pattern-quote-desktop-wallpaper-iSVZgRP2kto.jpg')",
+  brown: "url('https://marketplace.canva.com/EAGYPT9vhHI/1/0/1600w/canva-brown-beige-boho-organic-minimalist-zoom-virtual-background-W5EYGaRZgD0.jpg')"
+};
+
+
+const selector = document.getElementById('themeSelector');
+const saved = localStorage.getItem('theme') || 'frog';
+selector.value = saved;
+document.body.style.backgroundImage = themes[saved];
+
+selector.addEventListener('change', () => {
+  const val = selector.value;
+  document.body.style.backgroundImage = themes[val];
+  localStorage.setItem('theme', val);
+});
+</script>
+
+</body>
+</html>

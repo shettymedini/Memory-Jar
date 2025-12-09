@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Soft Coloring Book 🌸</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(circle at top left,#ffe3f2,transparent 45%),
+    radial-gradient(circle at bottom right,#e7efff,transparent 45%),
+    linear-gradient(135deg,#fff6fb,#edf3ff);
+  font-family:Poppins;
+}
+.home-icon {
+  position: fixed;      /* stays on screen */
+  top: 15px;
+  left: 15px;           /* change to right if needed */
+  font-size: 28px;      /* emoji size */
+  text-decoration: none;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.home-icon:hover {
+  transform: scale(1.2);
+}
+
+.card{
+  width:min(520px,95%);
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(18px);
+  border-radius:32px;
+  padding:24px;
+  box-shadow:0 30px 70px rgba(0,0,0,.15);
+}
+
+h1{
+  font-family:"Playfair Display";
+  text-align:center;
+  color:#5b3556;
+  margin-bottom:6px;
+}
+
+.subtitle{
+  text-align:center;
+  font-size:.9rem;
+  opacity:.7;
+  margin-bottom:16px;
+}
+
+.palette{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.color{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  cursor:pointer;
+  border:2px solid white;
+  box-shadow:0 8px 16px rgba(0,0,0,.12);
+}
+.active{outline:2px solid #6b4b6c}
+
+svg{
+  width:100%;
+  max-height:380px;
+}
+
+path,circle,ellipse{
+  fill:white;
+  stroke:#5e4a63;
+  stroke-width:2;
+  cursor:pointer;
+  transition:.2s;
+}
+path:hover,
+circle:hover,
+ellipse:hover{
+  filter:brightness(0.95);
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+    <a href="i.html" class="home-icon">🏠</a>
+
+  <h1>🎨 Soft Coloring Book</h1>
+  <div class="subtitle">tap gently · breathe slow · colour freely</div>
+
+  <!-- PALETTE -->
+  <div class="palette" id="palette"></div>
+
+  <!-- SVG LINE ART -->
+  <svg viewBox="0 0 500 380">
+    <!-- Butterfly -->
+    <path d="M250 190
+             C200 100,80 80,110 190
+             C80 300,200 280,250 190Z"/>
+    <path d="M250 190
+             C300 100,420 80,390 190
+             C420 300,300 280,250 190Z"/>
+
+    <!-- Butterfly body -->
+    <ellipse cx="250" cy="190" rx="8" ry="40"/>
+
+    <!-- Flower -->
+    <circle cx="120" cy="280" r="18"/>
+    <circle cx="120" cy="245" r="18"/>
+    <circle cx="90" cy="265" r="18"/>
+    <circle cx="150" cy="265" r="18"/>
+    <circle cx="120" cy="280" r="8"/>
+
+    <!-- Stars -->
+    <path d="M380 60 L390 90 L420 90 L395 110 L405 140 L380 120 L355 140 L365 110 L340 90 L370 90 Z"/>
+    <path d="M60 80 L68 100 L90 100 L72 115 L80 135 L60 120 L40 135 L48 115 L30 100 L52 100 Z"/>
+
+    <!-- Bunny face -->
+    <ellipse cx="400" cy="260" rx="28" ry="26"/>
+    <ellipse cx="388" cy="225" rx="10" ry="24"/>
+    <ellipse cx="412" cy="225" rx="10" ry="24"/>
+    <circle cx="395" cy="260" r="3"/>
+    <circle cx="405" cy="260" r="3"/>
+  </svg>
+</div>
+
+<script>
+const colors=["#ffd6e8","#ffe9b7","#dff1ff","#d5f5e3","#ead7ff","#ffc1cc"];
+let selected=colors[0];
+
+const palette=document.getElementById("palette");
+colors.forEach((c,i)=>{
+  const d=document.createElement("div");
+  d.className="color"+(i===0?" active":"");
+  d.style.background=c;
+  d.onclick=()=>{
+    document.querySelectorAll(".color").forEach(x=>x.classList.remove("active"));
+    d.classList.add("active");
+    selected=c;
+  };
+  palette.appendChild(d);
+});
+
+document.querySelectorAll("path,circle,ellipse").forEach(el=>{
+  el.addEventListener("click", ()=>{
+    el.style.fill=selected;
+  });
+});
+</script>
+</body>
+</html>

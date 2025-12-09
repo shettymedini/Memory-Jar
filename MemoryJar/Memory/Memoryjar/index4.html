@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cute Planner Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Default theme variables (Pink Minimal) */
+    --bg-color: #f8c7da;
+    --box-color: rgba(255,255,255,0.9);
+    --box-accent: #e88eb0;
+    --calendar-today: #f8c7da;
+    --habit-bg: #ffe5ef;
+    --textarea-bg: #ffe7f2;
+    --bg-image: '';
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 40px;
+    font-family: "Poppins", sans-serif;
+    background: var(--bg-color) var(--bg-image) center/cover no-repeat fixed;
+    transition: all 0.5s;
+  }
+
+  .theme-selector {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    font-size: 16px;
+    padding: 6px 10px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: var(--box-color);
+    color: var(--box-accent);
+  }
+
+  .layout { display: flex; gap: 40px; }
+
+  .side-panel { width: 32%; display: flex; flex-direction: column; gap: 30px; }
+
+  .box {
+    background: var(--box-color);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    transition: all 0.5s;
+  }
+
+  .box h2 { margin: 0 0 15px 0; color: var(--box-accent); }
+
+  textarea {
+    width: 100%;
+    height: 160px;
+    border: none;
+    outline: none;
+    resize: none;
+    padding: 12px;
+    border-radius: 15px;
+    background: var(--textarea-bg);
+    transition: all 0.5s;
+  }
+
+  .habit {
+    display: flex;
+    align-items: center;
+    background: var(--habit-bg);
+    padding: 10px 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    transition: all 0.5s;
+  }
+  .habit input { margin-right: 10px; transform: scale(1.2); cursor: pointer; }
+
+  .calendar-box {
+    width: 68%;
+    background: var(--box-color);
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+    transition: all 0.5s;
+  }
+
+  .calendar-header { text-align: center; margin-bottom: 15px; }
+  .calendar-header h2 { font-size: 30px; color: var(--box-accent); }
+
+  .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+
+  .day-name { text-align: center; font-weight: bold; color: var(--box-accent); }
+  .day {
+    min-height: 130px;
+    background: var(--textarea-bg);
+    border-radius: 12px;
+    padding: 8px;
+    font-size: 14px;
+    color: #444;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.5s;
+  }
+  .day.today { background: var(--calendar-today); color: white; font-weight: bold; box-shadow: 0 0 10px rgba(255,149,201,0.8); }
+  .day-number { font-weight: bold; margin-bottom: 5px; }
+  .todo { flex: 1; background: #ffffffc7; border-radius: 8px; border: none; padding: 5px; font-size: 13px; resize: none; outline: none; }
+
+  .spotify-box iframe { border-radius: 18px; width: 100%; height: 320px; transition: all 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- Theme selector -->
+<select id="themeSelector" class="theme-selector">
+  <option value="pink">🌸 Pink Minimal</option>
+  <option value="purple">💜 Purple Butterflies</option>
+  <option value="brown">🤎 Brown Boho</option>
+</select>
+
+<div class="layout">
+
+  <div class="side-panel">
+
+    <div class="box">
+      <h2>🌸 Special Dates</h2>
+      <textarea id="specialDates" placeholder="Birthdays, anniversaries, appointments..."></textarea>
+    </div>
+
+    <div class="box">
+      <h2>✨ Daily Habits</h2>
+      <div class="habit"><input type="checkbox" id="h1"><label for="h1">Drink Water 💧</label></div>
+      <div class="habit"><input type="checkbox" id="h2"><label for="h2">Exercise 🏃‍♀️</label></div>
+      <div class="habit"><input type="checkbox" id="h3"><label for="h3">Study 📚</label></div>
+      <div class="habit"><input type="checkbox" id="h4"><label for="h4">Meditate 🌿</label></div>
+      <div class="habit"><input type="checkbox" id="h5"><label for="h5">Clean Room 🧹</label></div>
+    </div>
+
+    <div class="box spotify-box">
+      <h2>🎧 My Spotify Playlist</h2>
+      <iframe src="https://open.spotify.com/embed/playlist/37i9dQZF1DX9XIFQuFvzM4?utm_source=generator" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+
+  </div>
+  <a href="index.html" class="home-icon">🏠</a>
+
+
+  <div class="calendar-box">
+    <div class="calendar-header"><h2 id="monthYear"></h2></div>
+    <div class="calendar-grid" id="calendar"></div>
+  </div>
+
+</div>
+
+<script>
+/* ---------------------- CALENDAR ----------------------- */
+function loadCalendar() {
+  const today=new Date(), month=today.getMonth(), year=today.getFullYear();
+  const monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  document.getElementById("monthYear").innerText=monthNames[month]+" "+year;
+  const firstDay=new Date(year,month,1).getDay(), daysInMonth=new Date(year,month+1,0).getDate(), grid=document.getElementById("calendar");
+  grid.innerHTML="";
+  ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d=>grid.innerHTML+=`<div class="day-name">${d}</div>`);
+  for(let i=0;i<firstDay;i++) grid.innerHTML+=`<div></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const id=`todo-${year}-${month}-${d}`, savedTodo=localStorage.getItem(id)||"", isToday=d===today.getDate();
+    grid.innerHTML+=`<div class="day ${isToday?"today":""}"><div class="day-number">${d}</div><textarea class="todo" id="${id}" placeholder="To-do...">${savedTodo}</textarea></div>`;
+  }
+  document.querySelectorAll(".todo").forEach(box=>box.addEventListener("input",()=>{localStorage.setItem(box.id,box.value)}));
+}
+
+/* ---------------------- SPECIAL DATES ----------------------- */
+const specialArea=document.getElementById("specialDates");
+specialArea.value=localStorage.getItem("specialDates")||"";
+specialArea.addEventListener("input",()=>localStorage.setItem("specialDates",specialArea.value));
+
+/* ---------------------- HABITS ----------------------- */
+const habits=["h1","h2","h3","h4","h5"], todayDate=new Date().toDateString(), savedDate=localStorage.getItem("habitDate");
+if(savedDate!==todayDate){habits.forEach(id=>localStorage.setItem(id,false)); localStorage.setItem("habitDate",todayDate);}
+habits.forEach(id=>{const box=document.getElementById(id); box.checked=localStorage.getItem(id)==="true"; box.addEventListener("change",()=>localStorage.setItem(id,box.checked))});
+
+/* ---------------------- THEME SWITCHER ----------------------- */
+const themeSelector=document.getElementById("themeSelector");
+const themes={
+  pink:{'--bg-color':'#f8c7da','--box-color':'rgba(255,255,255,0.9)','--box-accent':'#e88eb0','--calendar-today':'#f8c7da','--habit-bg':'#ffe5ef','--textarea-bg':'#ffe7f2','--bg-image':''},
+  purple:{'--bg-color':'#ffffff','--box-color':'rgba(255,255,255,0.95)','--box-accent':'#a64fcf','--calendar-today':'#c487f0','--habit-bg':'#f3d9fc','--textarea-bg':'#f6e5ff','--bg-image':'url(https://marketplace.canva.com/EAGpjxTMb-8/1/0/1600w/canva-white-%26-purple-illustrative-butterflies-pattern-quote-desktop-wallpaper-iSVZgRP2kto.jpg)'},
+  brown:{'--bg-color':'#f5f1eb','--box-color':'rgba(255,255,255,0.95)','--box-accent':'#a67c52','--calendar-today':'#d1bfa7','--habit-bg':'#f6ede3','--textarea-bg':'#f9f4ee','--bg-image':'url(https://marketplace.canva.com/EAGYPT9vhHI/1/0/1600w/canva-brown-beige-boho-organic-minimalist-zoom-virtual-background-W5EYGaRZgD0.jpg)'}
+};
+function applyTheme(name){const t=themes[name]; for(let key in t) document.documentElement.style.setProperty(key,t[key]); localStorage.setItem('theme',name);}
+themeSelector.addEventListener("change",()=>applyTheme(themeSelector.value));
+const savedTheme=localStorage.getItem('theme')||'pink';
+themeSelector.value=savedTheme;
+applyTheme(savedTheme);
+
+/* ---------------------- INITIAL CALENDAR ----------------------- */
+loadCalendar();
+</script>
+</body>
+</html>

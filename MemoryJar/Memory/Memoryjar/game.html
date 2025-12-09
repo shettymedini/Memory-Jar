@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cute Canvas Baking Game 🍰</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+   .home-icon {
+  position: fixed;
+  bottom: 16px;     /* distance from bottom */
+  right: 16px;      /* distance from right */
+  font-size: 10px;
+  line-height: 1;   /* prevents emoji overlap */
+  text-decoration: none;
+  z-index: 1000;
+}
+
+
+.home-icon:hover {
+  transform: scale(1.2);
+}
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffd6f2 0%, #ffeefb 35%, #fdf3ff 60%, #ffe9f5 100%);
+      font-family: "Poppins", system-ui, sans-serif;
+      color: #4a304b;
+      padding: 12px;
+    }
+    .wrap {
+      background: rgba(255,255,255,0.75);
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(215,150,200,0.6);
+      padding: 10px 14px 14px;
+      border: 1px solid rgba(255,255,255,0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .title-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: rgba(255, 114, 182, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(255,114,182,0.6);
+    }
+    .subtitle {
+      font-size: 10px;
+      color: #8a6a8f;
+    }
+    .recipe-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .recipe-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(255,220,245,0.9);
+      background: rgba(255,255,255,0.95);
+      padding: 3px 8px;
+      font-size: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: 0.2s;
+    }
+    .recipe-btn span.icon { font-size: 12px; }
+    .recipe-btn.active {
+      background: rgba(255,114,182,0.18);
+      border-color: #ff72b6;
+      color: #ff4f9a;
+      box-shadow: 0 0 18px rgba(255,114,182,0.5);
+    }
+    canvas {
+      display: block;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.96);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.9), 0 12px 26px rgba(0,0,0,0.1);
+      background: linear-gradient(180deg, #fff9fe 0%, #ffeef9 40%, #ffe3e7 100%);
+    }
+    .hint {
+      font-size: 10px;
+      margin-top: 4px;
+      color: #7c5a80;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div>
+        <div class="title">
+          <div class="title-icon">🍰</div>
+          <div>
+            <div>Cute Canvas Baking Studio</div>
+            <div class="subtitle">Drag ingredients → stir → bake → watch it appear ✨</div>
+          </div>
+        </div>
+      </div>
+      <div class="recipe-buttons">
+        <button class="recipe-btn active" data-recipe="cake"><span class="icon">🍰</span><span>Cake</span></button>
+        <button class="recipe-btn" data-recipe="pancake"><span class="icon">🥞</span><span>Pancake</span></button>
+        <button class="recipe-btn" data-recipe="cupcake"><span class="icon">🧁</span><span>Cupcake</span></button>
+      </div>
+    </div>
+    <canvas id="gameCanvas" width="900" height="540"></canvas>
+    <div class="hint">
+      💡 Hint: Drag ingredients into the bowl in the order shown at the top. Then stir inside the bowl, then press the bake button that appears!
+    </div>
+    <a href="i.html" class="home-icon">🏠</a>
+
+  </div>
+
+  <script>
+    // BASIC SETUP
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width;
+    const H = canvas.height;
+
+    // GAME DATA
+    const recipes = {
+      cake: {
+        name: "Cake",
+        emoji: "🍰",
+        color: "#ff9acb",
+        steps: [
+          { type: "ingredient", ingredientId: "flour", text: "Add flour to the bowl." },
+          { type: "ingredient", ingredientId: "sugar", text: "Add sugar for sweetness." },
+          { type: "ingredient", ingredientId: "eggs", text: "Crack eggs into the bowl." },
+          { type: "ingredient", ingredientId: "butter", text: "Add melted butter." },
+          { type: "mix", text: "Stir in circles inside the bowl to mix the batter." },
+          { type: "cook", text: "Bake the cake until it's fluffy and golden." }
+        ],
+        ingredients: [
+          { id: "flour", label: "Flour", emoji: "🌾" },
+          { id: "sugar", label: "Sugar", emoji: "🧂" },
+          { id: "eggs", label: "Eggs", emoji: "🥚" },
+          { id: "butter", label: "Butter", emoji: "🧈" },
+          { id: "milk", label: "Milk (extra)", emoji: "🥛" }
+        ]
+      },
+      pancake: {
+        name: "Pancake",
+        emoji: "🥞",
+        color: "#ffcf7a",
+        steps: [
+          { type: "ingredient", ingredientId: "flour", text: "Add flour to start your pancake batter." },
+          { type: "ingredient", ingredientId: "milk", text: "Pour in milk." },
+          { type: "ingredient", ingredientId: "eggs", text: "Crack one egg." },
+          { type: "mix", text: "Stir the batter gently until smooth." },
+          { type: "cook", text: "Cook pancakes on the hot pan." }
+        ],
+        ingredients: [
+          { id: "flour", label: "Flour", emoji: "🌾" },
+          { id: "milk", label: "Milk", emoji: "🥛" },
+          { id: "eggs", label: "Eggs", emoji: "🥚" },
+          { id: "syrup", label: "Maple Syrup", emoji: "🍯" },
+          { id: "berries", label: "Berries", emoji: "🫐" }
+        ]
+      },
+      cupcake: {
+        name: "Cupcake",
+        emoji: "🧁",
+        color: "#ffb0e0",
+        steps: [
+          { type: "ingredient", ingredientId: "flour", text: "Add flour for the cupcake base." },
+          { type: "ingredient", ingredientId: "sugar", text: "Add sugar." },
+          { type: "ingredient", ingredientId: "butter", text: "Add butter." },
+          { type: "mix", text: "Mix until the cupcake batter is fluffy." },
+          { type: "cook", text: "Bake tiny cute cupcakes." }
+        ],
+        ingredients: [
+          { id: "flour", label: "Flour", emoji: "🌾" },
+          { id: "sugar", label: "Sugar", emoji: "🧂" },
+          { id: "butter", label: "Butter", emoji: "🧈" },
+          { id: "sprinkles", label: "Sprinkles", emoji: "✨" },
+          { id: "cherry", label: "Cherry", emoji: "🍒" }
+        ]
+      }
+    };
+
+    // INGREDIENT SPRITES (for dragging)
+    let ingredientSprites = [];
+
+    // GAME STATE
+    let currentRecipeKey = "cake";
+    let currentStepIndex = 0;
+    let mixEnergy = 0;
+    const mixNeeded = 500; // sum of mouse movement inside bowl
+    let cookInProgress = false;
+    let cookStartTime = 0;
+    const cookDuration = 3000; // ms
+    let dessertVisible = false;
+
+    let dragTarget = null;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+    let mouseDown = false;
+    let lastMouseX = 0;
+    let lastMouseY = 0;
+
+    // REGIONS
+    const bowlRect = { x: W * 0.45, y: H * 0.52, w: W * 0.25, h: H * 0.25 };
+    const plateRect = { x: W * 0.18, y: H * 0.55, w: 180, h: 80 };
+
+    // STATUS MESSAGES
+    let statusMain = "Welcome to the baking studio 💖";
+    let statusSub = "Pick a recipe and drag the first ingredient into the bowl.";
+
+    // HELPER: RESET FOR RECIPE
+    function setupRecipe(key) {
+      currentRecipeKey = key;
+      currentStepIndex = 0;
+      mixEnergy = 0;
+      cookInProgress = false;
+      cookStartTime = 0;
+      dessertVisible = false;
+      dragTarget = null;
+
+      const recipe = recipes[key];
+
+      // build ingredientSprites
+      ingredientSprites = [];
+      const startX = 40;
+      let y = 250;
+      const w = 130;
+      const h = 32;
+      const gap = 40;
+      for (const ing of recipe.ingredients) {
+        ingredientSprites.push({
+          id: ing.id,
+          label: ing.label,
+          emoji: ing.emoji,
+          x: startX,
+          y: y,
+          w: w,
+          h: h,
+          homeX: startX,
+          homeY: y,
+          used: false
+        });
+        y += gap;
+      }
+
+      statusMain = `You chose ${recipe.name} ${recipe.emoji}`;
+      statusSub = "Drag ingredients in the order shown at the top.";
+    }
+
+    // MOUSE EVENTS
+    canvas.addEventListener("mousedown", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      mouseDown = true;
+      lastMouseX = mx;
+      lastMouseY = my;
+
+      // check ingredient click
+      for (let i = ingredientSprites.length - 1; i >= 0; i--) {
+        const ing = ingredientSprites[i];
+        if (
+          mx >= ing.x &&
+          mx <= ing.x + ing.w &&
+          my >= ing.y &&
+          my <= ing.y + ing.h &&
+          !ing.used
+        ) {
+          dragTarget = ing;
+          dragOffsetX = mx - ing.x;
+          dragOffsetY = my - ing.y;
+          return;
+        }
+      }
+
+      // check bake button click
+      if (currentStep()?.type === "cook" && !cookInProgress) {
+        const btn = cookButtonRect();
+        if (mx >= btn.x && mx <= btn.x + btn.w && my >= btn.y && my <= btn.y + btn.h) {
+          startCooking();
+        }
+      }
+    });
+
+    canvas.addEventListener("mousemove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+
+      // dragging ingredient
+      if (mouseDown && dragTarget) {
+        dragTarget.x = mx - dragOffsetX;
+        dragTarget.y = my - dragOffsetY;
+      }
+
+      // mixing movement
+      if (mouseDown && currentStep()?.type === "mix") {
+        if (
+          mx >= bowlRect.x &&
+          mx <= bowlRect.x + bowlRect.w &&
+          my >= bowlRect.y &&
+          my <= bowlRect.y + bowlRect.h
+        ) {
+          const dx = mx - lastMouseX;
+          const dy = my - lastMouseY;
+          mixEnergy += Math.sqrt(dx * dx + dy * dy);
+          if (mixEnergy > mixNeeded) {
+            completeCurrentStep();
+          }
+        }
+      }
+
+      lastMouseX = mx;
+      lastMouseY = my;
+    });
+
+    canvas.addEventListener("mouseup", (e) => {
+      mouseDown = false;
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+
+      if (dragTarget) {
+        const step = currentStep();
+        const overBowl =
+          mx >= bowlRect.x &&
+          mx <= bowlRect.x + bowlRect.w &&
+          my >= bowlRect.y &&
+          my <= bowlRect.y + bowlRect.h;
+
+        if (step && step.type === "ingredient" && overBowl && step.ingredientId === dragTarget.id) {
+          // correct ingredient
+          dragTarget.used = true;
+          statusMain = "Nice! Correct ingredient ✅";
+          statusSub = "The bowl is very happy with you.";
+          // snap into bowl
+          dragTarget.x = bowlRect.x + bowlRect.w / 2 - dragTarget.w / 2;
+          dragTarget.y = bowlRect.y + bowlRect.h / 2 - dragTarget.h / 2;
+          completeCurrentStep();
+        } else if (overBowl) {
+          // wrong ingredient
+          statusMain = "Oops, wrong ingredient 😅";
+          statusSub = "The bowl says: 'not this one yet!'";
+          // snap back
+          dragTarget.x = dragTarget.homeX;
+          dragTarget.y = dragTarget.homeY;
+        } else {
+          // dropped elsewhere -> snap back
+          dragTarget.x = dragTarget.homeX;
+          dragTarget.y = dragTarget.homeY;
+        }
+
+        dragTarget = null;
+      }
+    });
+
+    canvas.addEventListener("mouseleave", () => {
+      mouseDown = false;
+      if (dragTarget) {
+        dragTarget.x = dragTarget.homeX;
+        dragTarget.y = dragTarget.homeY;
+        dragTarget = null;
+      }
+    });
+
+    // HELPER FUNCTIONS
+    function currentRecipe() {
+      return recipes[currentRecipeKey];
+    }
+
+    function currentStep() {
+      const r = currentRecipe();
+      return r.steps[currentStepIndex];
+    }
+
+    function completeCurrentStep() {
+      const r = currentRecipe();
+      currentStepIndex++;
+      mixEnergy = 0;
+      cookInProgress = false;
+      cookStartTime = 0;
+
+      if (currentStepIndex >= r.steps.length) {
+        // finished
+        dessertVisible = true;
+        statusMain = `You finished the ${r.name.toLowerCase()}! ✨`;
+        statusSub = "Looks so yummy, café-worthy honestly.";
+      } else {
+        statusMain = "Step completed ✨";
+        statusSub = "Check the new instruction at the top.";
+      }
+    }
+
+    function startCooking() {
+      cookInProgress = true;
+      cookStartTime = performance.now();
+      statusMain = "Baking... 🔥";
+      statusSub = "Wait for the progress bar to fill.";
+    }
+
+    function cookButtonRect() {
+      const w = 140;
+      const h = 32;
+      return {
+        x: W * 0.63,
+        y: H * 0.72,
+        w,
+        h
+      };
+    }
+
+    // DRAW FUNCTIONS
+    function drawBackground() {
+      // soft kitchen background stripes
+      const grd = ctx.createLinearGradient(0, 0, W, H);
+      grd.addColorStop(0, "rgba(255,255,255,0.95)");
+      grd.addColorStop(1, "rgba(255,230,245,0.9)");
+      ctx.fillStyle = grd;
+      ctx.fillRect(0, 0, W, H);
+
+      // table
+      ctx.fillStyle = "#ffe0f0";
+      ctx.fillRect(0, H * 0.6, W, H * 0.4);
+
+      // some soft circles
+      ctx.fillStyle = "rgba(255,255,255,0.5)";
+      ctx.beginPath();
+      ctx.arc(70, 80, 40, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(W - 90, 130, 50, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawText() {
+      const recipe = currentRecipe();
+      const step = currentStep();
+
+      ctx.save();
+      ctx.fillStyle = "#7c5a80";
+      ctx.font = "12px Poppins";
+      ctx.fillText("Recipe:", 28, 28);
+      ctx.fillStyle = recipe.color;
+      ctx.font = "bold 16px Poppins";
+      ctx.fillText(`${recipe.emoji} ${recipe.name}`, 80, 29);
+
+      ctx.fillStyle = "#7c5a80";
+      ctx.font = "11px Poppins";
+      if (step) {
+        ctx.fillText(step.text, 28, 52);
+        ctx.font = "10px Poppins";
+        ctx.fillText("Step " + (currentStepIndex + 1) + " of " + recipe.steps.length, 28, 68);
+      } else {
+        ctx.fillText("All steps done! Your dessert is ready 💖", 28, 52);
+      }
+
+      // status (bottom left)
+      ctx.font = "11px Poppins";
+      ctx.fillStyle = "#4a304b";
+      ctx.fillText(statusMain, 28, H - 60);
+      ctx.font = "10px Poppins";
+      ctx.fillStyle = "#8a6a8f";
+      ctx.fillText(statusSub, 28, H - 42);
+      ctx.restore();
+    }
+
+    function drawBowl() {
+      // plate
+      ctx.save();
+      ctx.translate(0, 0);
+
+      // plate
+      ctx.beginPath();
+      const pr = plateRect;
+      const plateGrad = ctx.createRadialGradient(
+        pr.x + pr.w / 2,
+        pr.y + pr.h / 2,
+        10,
+        pr.x + pr.w / 2,
+        pr.y + pr.h / 2,
+        pr.w / 2
+      );
+      plateGrad.addColorStop(0, "#ffffff");
+      plateGrad.addColorStop(1, "#f2d2f6");
+      ctx.fillStyle = plateGrad;
+      ctx.ellipse(pr.x + pr.w / 2, pr.y + pr.h / 2, pr.w / 2, pr.h / 2, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(210,180,220,0.8)";
+      ctx.stroke();
+
+      // dessert
+      if (dessertVisible) {
+        ctx.font = "48px Poppins";
+        ctx.fillText(currentRecipe().emoji, pr.x + pr.w / 2 - 20, pr.y + pr.h / 2 + 10);
+      }
+
+      // bowl area
+      const br = bowlRect;
+
+      // bowl shadow
+      ctx.fillStyle = "rgba(0,0,0,0.08)";
+      ctx.beginPath();
+      ctx.ellipse(br.x + br.w / 2, br.y + br.h + 16, br.w / 2.2, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // bowl outer
+      ctx.beginPath();
+      ctx.moveTo(br.x, br.y + 20);
+      ctx.quadraticCurveTo(br.x - 10, br.y + br.h, br.x + br.w / 2, br.y + br.h + 10);
+      ctx.quadraticCurveTo(br.x + br.w + 10, br.y + br.h, br.x + br.w, br.y + 20);
+      ctx.closePath();
+      const bowlGrad = ctx.createLinearGradient(br.x, br.y, br.x, br.y + br.h);
+      bowlGrad.addColorStop(0, "#f7e6ff");
+      bowlGrad.addColorStop(1, "#fdfbff");
+      ctx.fillStyle = bowlGrad;
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(210,180,255,0.9)";
+      ctx.stroke();
+
+      // bowl inner mixture
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(br.x + 12, br.y + 30);
+      ctx.quadraticCurveTo(br.x + br.w / 2, br.y + br.h - 2, br.x + br.w - 12, br.y + 30);
+      ctx.lineTo(br.x + br.w - 12, br.y + 45);
+      ctx.quadraticCurveTo(br.x + br.w / 2, br.y + br.h + 4, br.x + 12, br.y + 45);
+      ctx.closePath();
+      const mixGrad = ctx.createLinearGradient(br.x, br.y, br.x, br.y + br.h);
+      mixGrad.addColorStop(0, "#ffe1f2");
+      mixGrad.addColorStop(1, "#ffc5de");
+      ctx.fillStyle = mixGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // bowl face
+      ctx.fillStyle = "#8a6a8f";
+      ctx.font = "16px Poppins";
+      ctx.fillText("(´｡• ◡ •｡`)", br.x + br.w / 2 - 46, br.y + 28);
+
+      ctx.restore();
+    }
+
+    function drawIngredients() {
+      ctx.save();
+      for (const ing of ingredientSprites) {
+        ctx.globalAlpha = ing.used ? 0.5 : 1;
+        ctx.fillStyle = "rgba(255,255,255,0.95)";
+        ctx.strokeStyle = ing.used ? "rgba(210,200,225,0.7)" : "rgba(235,215,245,0.9)";
+        ctx.lineWidth = 1.2;
+        const r = 14;
+        const x = ing.x;
+        const y = ing.y;
+        const w = ing.w;
+        const h = ing.h;
+        // rounded rect
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = "14px Poppins";
+        ctx.fillStyle = "#4a304b";
+        ctx.fillText(ing.emoji, x + 8, y + 20);
+        ctx.font = "10px Poppins";
+        ctx.fillStyle = "#7c5a80";
+        ctx.fillText(ing.label, x + 30, y + 19);
+      }
+      ctx.restore();
+    }
+
+    function drawMixProgress() {
+      const step = currentStep();
+      if (!step || step.type !== "mix") return;
+      const p = Math.max(0, Math.min(1, mixEnergy / mixNeeded));
+      const barW = 160;
+      const barH = 10;
+      const x = W * 0.63;
+      const y = H * 0.62;
+
+      ctx.save();
+      ctx.fillStyle = "rgba(255,255,255,0.9)";
+      ctx.strokeStyle = "rgba(230,210,245,0.95)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      const r = barH / 2;
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + barW - r, y);
+      ctx.quadraticCurveTo(x + barW, y, x + barW, y + r);
+      ctx.lineTo(x + barW, y + barH - r);
+      ctx.quadraticCurveTo(x + barW, y + barH, x + barW - r, y + barH);
+      ctx.lineTo(x + r, y + barH);
+      ctx.quadraticCurveTo(x, y + barH, x, y + barH - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x + 1, y + 1, (barW - 2) * p, barH - 2);
+      const grad = ctx.createLinearGradient(x, y, x + barW, y);
+      grad.addColorStop(0, "#ff72b6");
+      grad.addColorStop(1, "#ff9acf");
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.font = "10px Poppins";
+      ctx.fillStyle = "#7c5a80";
+      ctx.fillText("Mixing...", x, y - 4);
+      ctx.restore();
+    }
+
+    function drawCookUI() {
+      const step = currentStep();
+      if (!step || step.type !== "cook") return;
+
+      const btn = cookButtonRect();
+      ctx.save();
+      ctx.font = "10px Poppins";
+      ctx.fillStyle = "#7c5a80";
+      ctx.fillText("Bake when ready:", btn.x, btn.y - 4);
+
+      ctx.beginPath();
+      const r = 16;
+      ctx.moveTo(btn.x + r, btn.y);
+      ctx.lineTo(btn.x + btn.w - r, btn.y);
+      ctx.quadraticCurveTo(btn.x + btn.w, btn.y, btn.x + btn.w, btn.y + r);
+      ctx.lineTo(btn.x + btn.w, btn.y + btn.h - r);
+      ctx.quadraticCurveTo(btn.x + btn.w, btn.y + btn.h, btn.x + btn.w - r, btn.y + btn.h);
+      ctx.lineTo(btn.x + r, btn.y + btn.h);
+      ctx.quadraticCurveTo(btn.x, btn.y + btn.h, btn.x, btn.y + btn.h - r);
+      ctx.lineTo(btn.x, btn.y + r);
+      ctx.quadraticCurveTo(btn.x, btn.y, btn.x + r, btn.y);
+      ctx.closePath();
+
+      const grd = ctx.createLinearGradient(btn.x, btn.y, btn.x + btn.w, btn.y + btn.h);
+      grd.addColorStop(0, "#ff72b6");
+      grd.addColorStop(1, "#ff9acf");
+      ctx.fillStyle = grd;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.9)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "11px Poppins";
+      ctx.fillText(cookInProgress ? "Baking..." : "Bake ✨", btn.x + 34, btn.y + 21);
+
+      // progress bar
+      const barW = btn.w;
+      const barH = 8;
+      const bx = btn.x;
+      const by = btn.y + btn.h + 6;
+
+      ctx.fillStyle = "rgba(255,255,255,0.9)";
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx + barW, by);
+      ctx.lineTo(bx + barW, by + barH);
+      ctx.lineTo(bx, by + barH);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = "rgba(230,210,245,0.9)";
+      ctx.stroke();
+
+      let p = 0;
+      if (cookInProgress) {
+        const now = performance.now();
+        p = Math.min(1, (now - cookStartTime) / cookDuration);
+        if (p >= 1) {
+          cookInProgress = false;
+          completeCurrentStep();
+          dessertVisible = true;
+        }
+      }
+
+      ctx.fillStyle = "#ff72b6";
+      ctx.fillRect(bx + 1, by + 1, (barW - 2) * p, barH - 2);
+      ctx.restore();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      drawBackground();
+      drawText();
+      drawBowl();
+      drawIngredients();
+      drawMixProgress();
+      drawCookUI();
+    }
+
+    function loop() {
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    // RECIPE BUTTONS (HTML)
+    document.querySelectorAll(".recipe-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.recipe;
+        document.querySelectorAll(".recipe-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        setupRecipe(key);
+      });
+    });
+
+    // INIT
+    setupRecipe("cake");
+    loop();
+  </script>
+</body>
+</html>

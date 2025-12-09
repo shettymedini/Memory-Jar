@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dreamy Aesthetic Planner 🌸</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style5.css">
+</head>
+<body class="theme-a">
+  <div class="app-shell">
+    <div class="floating-orb orb-1"></div>
+    <div class="floating-orb orb-2"></div>
+    <a href="i.html" class="home-icon">🏠</a>
+
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="title-block">
+        <div class="title-icon">
+          <span>✨</span>
+        </div>
+        <div>
+          <div class="text-title-main">Dream Planner</div>
+          <div class="text-title-sub">Your aesthetic space for tasks, habits, calendar & music 💖</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="theme-switcher">
+          <span>Theme</span>
+          <div class="theme-pill-row">
+            <button class="theme-pill active" data-theme="theme-a">A</button>
+            <button class="theme-pill" data-theme="theme-b">B</button>
+            <button class="theme-pill" data-theme="theme-c">C</button>
+            <button class="theme-pill" data-theme="theme-d">D</button>
+            <button class="theme-pill" data-theme="theme-e">E</button>
+            <button class="theme-pill" data-theme="theme-f">F</button>
+            <button class="theme-pill" data-theme="theme-g">G</button>
+          </div>
+        </div>
+
+        <div class="today-pill">
+          <span>☁️ Today</span>
+          <span id="todayDateText"></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main class="layout">
+      <!-- LEFT: TABS -->
+      <section class="panel">
+        <div class="panel-inner">
+          <!-- Tabs -->
+          <div class="tab-row">
+            <button class="tab-btn active" data-tab="planner">
+              <span class="emoji">📝</span><span>Planner</span>
+            </button>
+            <button class="tab-btn" data-tab="calendar">
+              <span class="emoji">📅</span><span>Calendar</span>
+            </button>
+            <button class="tab-btn" data-tab="habits">
+              <span class="emoji">✅</span><span>Habits</span>
+            </button>
+            <button class="tab-btn" data-tab="music">
+              <span class="emoji">🎧</span><span>Music</span>
+            </button>
+          </div>
+
+          <!-- PLANNER TAB -->
+          <div class="tab-content active" id="tab-planner">
+            <div class="planner-grid">
+              <!-- Left: Tasks -->
+              <div class="planner-card">
+                <div class="section-title">
+                  <span class="emoji">🌸</span>
+                  <span>Today’s Focus</span>
+                </div>
+                <div class="tiny-label">Add a task + time — keep it soft & simple ✨</div>
+
+                <div class="input-line">
+                  <input type="text" id="taskInput" placeholder="Ex: Finish JS assignment" />
+                  <input type="time" id="taskTime" />
+                </div>
+
+                <button class="add-btn" id="addTaskBtn">＋ Add to cute list</button>
+
+                <div class="pill-tag">
+                  <b>Tip:</b> mark them done & watch your list glow 💫
+                </div>
+
+                <div class="task-list" id="taskList">
+                  <!-- Tasks will be added here -->
+                </div>
+              </div>
+
+              <!-- Right: Soft Notes -->
+              <div class="planner-card">
+                <div class="section-title">
+                  <span class="emoji">💭</span>
+                  <span>Soft Notes</span>
+                </div>
+                <div class="tiny-label">Brain dump, manifest, doodle with words…</div>
+                <textarea id="softNotes" placeholder="Write anything that’s floating in your mind today..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- CALENDAR TAB -->
+          <div class="tab-content" id="tab-calendar">
+            <div class="calendar-wrapper">
+              <!-- Calendar -->
+              <div class="calendar-card">
+                <div class="section-title">
+                  <span class="emoji">📅</span>
+                  <span>Monthly View</span>
+                </div>
+
+                <div class="calendar-header">
+                  <div class="calendar-month" id="calendarMonthLabel">Month YYYY</div>
+                  <div class="calendar-nav">
+                    <button class="icon-btn" id="prevMonthBtn">‹</button>
+                    <button class="icon-btn" id="nextMonthBtn">›</button>
+                  </div>
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid">
+                  <!-- JS will generate days -->
+                </div>
+              </div>
+
+              <!-- Day notes -->
+              <div class="calendar-card">
+                <div class="section-title">
+                  <span class="emoji">🧸</span>
+                  <span>Day Notes</span>
+                </div>
+                <textarea
+                  id="calendarNoteBox"
+                  class="calendar-note-area"
+                  placeholder="Click a date → write notes for tests, exams, outings, reminders...">
+                </textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- HABITS TAB -->
+          <div class="tab-content" id="tab-habits">
+            <div class="habit-card">
+              <div class="section-title">
+                <span class="emoji">✨</span>
+                <span>Glow-Up Habit Tracker</span>
+              </div>
+              <div class="tiny-label">Tap circles for each day you complete the habit ⭐</div>
+
+              <div class="habit-list" id="habitList">
+                <div class="habit-row" data-habit="Water">
+                  <div class="habit-name">
+                    <span>💧</span><span>Water (2L)</span>
+                  </div>
+                  <div class="habit-dots">
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                  </div>
+                </div>
+
+                <div class="habit-row" data-habit="Study">
+                  <div class="habit-name">
+                    <span>📚</span><span>Study / Revision</span>
+                  </div>
+                  <div class="habit-dots">
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                  </div>
+                </div>
+
+                <div class="habit-row" data-habit="Movement">
+                  <div class="habit-name">
+                    <span>🧘‍♀️</span><span>Movement / Walk</span>
+                  </div>
+                  <div class="habit-dots">
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                    <div class="habit-dot"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="habit-progress-wrap">
+                <div class="progress-label">
+                  <span>Weekly glow progress</span>
+                  <span id="habitProgressText">0%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="habitProgressFill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MUSIC TAB -->
+          <div class="tab-content" id="tab-music">
+            <div class="music-layout">
+              <!-- Song list -->
+              <div class="music-card">
+                <div class="section-title">
+                  <span class="emoji">🎧</span>
+                  <span>Study / Chill Playlist</span>
+                </div>
+                <div class="tiny-label">Click a song to set as "Now Playing" (add your own audio files later!)</div>
+
+                <div class="song-list" id="songList">
+                  <div class="song-item" data-audio="audio/song1.mp3">
+                    <div class="song-cover">💗</div>
+                    <div class="song-meta">
+                      <div class="song-title">Soft Pink Lo-fi</div>
+                      <div class="song-artist">Dreamy Beats</div>
+                    </div>
+                    <div class="song-pill">Lo-fi</div>
+                  </div>
+
+                  <div class="song-item" data-audio="audio/song2.mp3">
+                    <div class="song-cover">🌙</div>
+                    <div class="song-meta">
+                      <div class="song-title">Midnight Notes</div>
+                      <div class="song-artist">Study Nights</div>
+                    </div>
+                    <div class="song-pill">Chill</div>
+                  </div>
+
+                   
+                 
+                </div>
+              </div>
+
+              <!-- Now playing / controls -->
+              <div class="music-card">
+                <div class="section-title">
+                  <span class="emoji">💓</span>
+                  <span>Now Playing</span>
+                </div>
+
+                <div class="now-playing" id="nowPlayingBox">
+                  <span class="label">Nothing yet</span>
+                  <span>— tap a song from the list ✨</span>
+                </div>
+
+                <div class="player-controls">
+                  <button class="primary-btn" id="playPauseBtn">
+                    <span id="playPauseIcon">▶</span>
+                    <span id="playPauseText">Play</span>
+                  </button>
+                  <button class="secondary-btn" id="openSpotifyBtn">
+                    <span>💚</span><span>Open Spotify liked songs</span>
+                  </button>
+                </div>
+
+                <div class="tiny-note">
+                  Replace <code>song1.mp3</code> etc. with your own audio file links, or 
+                  connect this with a real Spotify integration later.
+                </div>
+
+                <!-- Hidden audio element -->
+                <audio id="audioPlayer"></audio>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- RIGHT SIDE: MINI WIDGETS -->
+      <aside class="side-stack">
+        <!-- Mood -->
+        <div class="mini-card">
+          <div class="tiny-heading">Mini Mood Check 🧸</div>
+          <div class="pill-row">
+            <button class="mini-pill mood-pill" data-mood="Calm">
+              <span class="sparkle">🌸</span>Calm
+            </button>
+            <button class="mini-pill mood-pill" data-mood="Focused">
+              <span class="sparkle">📚</span>Focused
+            </button>
+            <button class="mini-pill mood-pill" data-mood="Sleepy">
+              <span class="sparkle">😴</span>Sleepy
+            </button>
+            <button class="mini-pill mood-pill" data-mood="Excited">
+              <span class="sparkle">✨</span>Excited
+            </button>
+          </div>
+          <div class="tiny-note" id="moodNote" style="margin-top:6px;">
+            Tap a mood — just to check in with yourself gently 💕
+          </div>
+        </div>
+
+        <!-- Daily Intentions (big, daily reset) -->
+        <div class="mini-card">
+          <div class="tiny-heading">Tiny Intentions 💌</div>
+          <div class="tiny-label">Set your vibe for today (resets tomorrow):</div>
+          <textarea
+            id="intentArea"
+            class="intent-area"
+            placeholder="Ex: Be kind to myself, focus on one thing at a time, drink water, breathe deeply…">
+          </textarea>
+        </div>
+
+        <!-- Reminder -->
+        <div class="mini-card">
+          <div class="tiny-heading">Reminder</div>
+          <div class="tiny-label">
+            You’re doing better than you think 🌷 Take it at your own pace.
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // ------------------ DATE DISPLAY ------------------
+    const todaySpan = document.getElementById("todayDateText");
+    const today = new Date();
+    const dateOptions = { weekday: "short", day: "numeric", month: "short" };
+    todaySpan.textContent = today.toLocaleDateString(undefined, dateOptions);
+
+    // Helper to build daily key
+    function todayKey() {
+      return `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+    }
+
+    // ------------------ TAB LOGIC ------------------
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabContents = {
+      planner: document.getElementById("tab-planner"),
+      calendar: document.getElementById("tab-calendar"),
+      habits: document.getElementById("tab-habits"),
+      music: document.getElementById("tab-music"),
+    };
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tabName = btn.dataset.tab;
+        tabButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        Object.keys(tabContents).forEach((key) => {
+          tabContents[key].classList.toggle("active", key === tabName);
+        });
+      });
+    });
+
+    // ------------------ THEME SWITCHER ------------------
+    const themePills = document.querySelectorAll(".theme-pill");
+    themePills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        themePills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        const themeClass = pill.dataset.theme;
+        document.body.className = themeClass;
+      });
+    });
+
+    // ------------------ PLANNER: TASKS ------------------
+    const addTaskBtn = document.getElementById("addTaskBtn");
+    const taskInput = document.getElementById("taskInput");
+    const taskTime = document.getElementById("taskTime");
+    const taskList = document.getElementById("taskList");
+
+    function createTaskElement(text, timeStr) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "task-item";
+
+      const checkbox = document.createElement("div");
+      checkbox.className = "task-checkbox";
+
+      const textSpan = document.createElement("div");
+      textSpan.className = "task-text";
+      textSpan.textContent = text;
+
+      const timeSpan = document.createElement("span");
+      timeSpan.className = "time-pill";
+      timeSpan.textContent = timeStr || "Anytime";
+
+      wrapper.appendChild(checkbox);
+      wrapper.appendChild(textSpan);
+      wrapper.appendChild(timeSpan);
+
+      checkbox.addEventListener("click", () => {
+        checkbox.classList.toggle("completed");
+        textSpan.classList.toggle("completed");
+      });
+
+      return wrapper;
+    }
+
+    addTaskBtn.addEventListener("click", () => {
+      const text = taskInput.value.trim();
+      const timeStr = taskTime.value;
+      if (!text) {
+        taskInput.focus();
+        return;
+      }
+      const taskElement = createTaskElement(text, timeStr);
+      taskList.appendChild(taskElement);
+      taskInput.value = "";
+      taskTime.value = "";
+    });
+
+    // ------------------ SOFT NOTES (DAILY) ------------------
+    const softNotes = document.getElementById("softNotes");
+    const notesKey = "notes-" + todayKey();
+
+    softNotes.value = localStorage.getItem(notesKey) || "";
+    softNotes.addEventListener("input", () => {
+      localStorage.setItem(notesKey, softNotes.value);
+    });
+
+    // ------------------ INTENTIONS (DAILY) ------------------
+    const intentArea = document.getElementById("intentArea");
+    const intentKey = "intent-" + todayKey();
+
+    intentArea.value = localStorage.getItem(intentKey) || "";
+    intentArea.addEventListener("input", () => {
+      localStorage.setItem(intentKey, intentArea.value);
+    });
+
+    // ------------------ CALENDAR WITH PER-DATE NOTES ------------------
+    const calendarGrid = document.getElementById("calendarGrid");
+    const calendarLabel = document.getElementById("calendarMonthLabel");
+    const prevMonthBtn = document.getElementById("prevMonthBtn");
+    const nextMonthBtn = document.getElementById("nextMonthBtn");
+    const calendarNoteBox = document.getElementById("calendarNoteBox");
+
+    let currentMonth = today.getMonth();
+    let currentYear = today.getFullYear();
+    let activeCalendarKey = null;
+    let selectedDateKey = null;
+
+    const weekdayLabels = ["S", "M", "T", "W", "T", "F", "S"];
+
+    function buildCalendar(year, month) {
+      calendarGrid.innerHTML = "";
+
+      const firstDay = new Date(year, month, 1);
+      const lastDay = new Date(year, month + 1, 0);
+      const firstWeekday = firstDay.getDay();
+      const daysInMonth = lastDay.getDate();
+      const monthName = firstDay.toLocaleString(undefined, { month: "long" });
+
+      calendarLabel.textContent = `${monthName} ${year}`;
+
+      // Weekday headers
+      weekdayLabels.forEach((day) => {
+        const el = document.createElement("div");
+        el.className = "calendar-day-name";
+        el.textContent = day;
+        calendarGrid.appendChild(el);
+      });
+
+      // Empty cells before start
+      for (let i = 0; i < firstWeekday; i++) {
+        const emptyCell = document.createElement("div");
+        emptyCell.className = "calendar-cell";
+        calendarGrid.appendChild(emptyCell);
+      }
+
+      // Dates
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement("div");
+        cell.className = "calendar-cell";
+
+        const dateBtn = document.createElement("div");
+        dateBtn.className = "calendar-date";
+        dateBtn.textContent = d;
+
+        const dateKey = `${year}-${month + 1}-${d}`;
+
+        // Today highlight
+        if (
+          year === today.getFullYear() &&
+          month === today.getMonth() &&
+          d === today.getDate()
+        ) {
+          dateBtn.classList.add("today");
+        }
+
+        // Selected highlight
+        if (selectedDateKey === dateKey) {
+          dateBtn.classList.add("selected");
+        }
+
+        dateBtn.addEventListener("click", () => {
+          selectedDateKey = dateKey;
+          activeCalendarKey = "calnote-" + dateKey;
+
+          // Remove previous selected
+          document.querySelectorAll(".calendar-date.selected").forEach((el) =>
+            el.classList.remove("selected")
+          );
+          dateBtn.classList.add("selected");
+
+          // Load saved note
+          const saved = localStorage.getItem(activeCalendarKey);
+          calendarNoteBox.value = saved || "";
+        });
+
+        cell.appendChild(dateBtn);
+        calendarGrid.appendChild(cell);
+      }
+    }
+
+    // Save calendar note when typing
+    calendarNoteBox.addEventListener("input", () => {
+      if (activeCalendarKey) {
+        localStorage.setItem(activeCalendarKey, calendarNoteBox.value);
+      }
+    });
+
+    prevMonthBtn.addEventListener("click", () => {
+      currentMonth--;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      }
+      buildCalendar(currentYear, currentMonth);
+    });
+
+    nextMonthBtn.addEventListener("click", () => {
+      currentMonth++;
+      if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      buildCalendar(currentYear, currentMonth);
+    });
+
+    buildCalendar(currentYear, currentMonth);
+
+    // ------------------ HABIT TRACKER ------------------
+    const habitRows = document.querySelectorAll(".habit-row");
+    const habitProgressFill = document.getElementById("habitProgressFill");
+    const habitProgressText = document.getElementById("habitProgressText");
+
+    function updateHabitProgress() {
+      const allDots = document.querySelectorAll(".habit-dot");
+      const completedDots = document.querySelectorAll(".habit-dot.completed");
+      const total = allDots.length || 1;
+      const done = completedDots.length;
+      const percent = Math.round((done / total) * 100);
+      habitProgressFill.style.width = percent + "%";
+      habitProgressText.textContent = percent + "%";
+    }
+
+    habitRows.forEach((row) => {
+      const dots = row.querySelectorAll(".habit-dot");
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          dot.classList.toggle("completed");
+          updateHabitProgress();
+        });
+      });
+    });
+    updateHabitProgress();
+
+    // ------------------ MUSIC PLAYER ------------------
+    const songList = document.getElementById("songList");
+    const nowPlayingBox = document.getElementById("nowPlayingBox");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const playPauseIcon = document.getElementById("playPauseIcon");
+    const playPauseText = document.getElementById("playPauseText");
+    const openSpotifyBtn = document.getElementById("openSpotifyBtn");
+    const audioPlayer = document.getElementById("audioPlayer");
+
+    let currentSongElement = null;
+    let currentAudioSrc = null;
+    let isPlaying = false;
+
+    songList.querySelectorAll(".song-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        const songTitle = item.querySelector(".song-title").textContent;
+        const songArtist = item.querySelector(".song-artist").textContent;
+        const audioSrc = item.dataset.audio;
+
+        if (currentSongElement) {
+          currentSongElement.classList.remove("active");
+        }
+        item.classList.add("active");
+        currentSongElement = item;
+
+        currentAudioSrc = audioSrc;
+        audioPlayer.src = currentAudioSrc;
+        audioPlayer.play();
+        isPlaying = true;
+
+        nowPlayingBox.innerHTML = `<span class="label">Now playing:</span> <span>${songTitle} — ${songArtist}</span>`;
+        playPauseIcon.textContent = "⏸";
+        playPauseText.textContent = "Pause";
+      });
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      if (!currentAudioSrc) {
+        nowPlayingBox.innerHTML = `<span class="label">Hint:</span> <span>Tap a song from the list first 🎀</span>`;
+        return;
+      }
+
+      if (isPlaying) {
+        audioPlayer.pause();
+        isPlaying = false;
+        playPauseIcon.textContent = "▶";
+        playPauseText.textContent = "Play";
+      } else {
+        audioPlayer.play();
+        isPlaying = true;
+        playPauseIcon.textContent = "⏸";
+        playPauseText.textContent = "Pause";
+      }
+    });
+
+    openSpotifyBtn.addEventListener("click", () => {
+      window.open("https://open.spotify.com/collection/tracks", "_blank");
+    });
+
+    audioPlayer.addEventListener("ended", () => {
+      isPlaying = false;
+      playPauseIcon.textContent = "▶";
+      playPauseText.textContent = "Play";
+    });
+
+    // ------------------ MOOD MINI WIDGET ------------------
+    const moodPills = document.querySelectorAll(".mood-pill");
+    const moodNote = document.getElementById("moodNote");
+
+    moodPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        moodPills.forEach((p) => p.classList.remove("active-mood"));
+        pill.classList.add("active-mood");
+
+        const mood = pill.dataset.mood;
+        let text = "";
+
+        if (mood === "Calm") {
+          text = "Calm is a superpower 🌊 Stay soft and move slowly today.";
+        } else if (mood === "Focused") {
+          text = "You’re in focus mode ✨ One task at a time — you’ve got this.";
+        } else if (mood === "Sleepy") {
+          text = "Sleepy is okay 💤 Take mini breaks, hydrate, and be gentle.";
+        } else if (mood === "Excited") {
+          text = "Channel that excitement into something creative today 🌈";
+        }
+
+        moodNote.textContent = text;
+      });
+    });
+  </script>
+</body>
+</html>

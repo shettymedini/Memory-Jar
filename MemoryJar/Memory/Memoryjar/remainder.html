@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gentle Reminder 🌙</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:Poppins;
+  background:
+    radial-gradient(circle at top, #ffe9f5, transparent 50%),
+    linear-gradient(135deg,#fef6fb,#edf3ff);
+}
+
+.card{
+  width:min(360px,92%);
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(18px);
+  border-radius:34px;
+  padding:26px;
+  box-shadow:0 30px 60px rgba(0,0,0,.15);
+  text-align:center;
+}
+
+h1{
+  font-family:"Playfair Display";
+  font-size:1.7rem;
+  color:#553356;
+  margin-bottom:4px;
+}
+
+p{
+  font-size:.85rem;
+  opacity:.7;
+  margin-bottom:18px;
+}
+
+input,button{
+  width:100%;
+  padding:12px;
+  border-radius:22px;
+  border:none;
+  font-family:inherit;
+  font-size:.9rem;
+  margin-bottom:12px;
+}
+
+input{
+  background:#f6f0fb;
+  border:1px solid #eadff5;
+}
+
+button{
+  background:linear-gradient(135deg,#ffb8da,#ffcfee);
+  font-weight:500;
+  box-shadow:0 12px 24px rgba(255,170,210,.45);
+  cursor:pointer;
+}
+
+button:hover{transform:translateY(-2px)}
+small{opacity:.6}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <h1>🌷 Gentle Reminder</h1>
+  <p>a soft nudge to remember something happy</p>
+
+  <input type="time" id="time">
+  <button onclick="setReminder()">Set daily reminder</button>
+
+  <small>you’ll be gently notified even when closed 🌙</small>
+</div>
+
+<script>
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js");
+}
+
+async function setReminder(){
+  const time=document.getElementById("time").value;
+  if(!time) return alert("Choose a time 🌸");
+
+  const permission=await Notification.requestPermission();
+  if(permission!=="granted") return alert("Please allow notifications");
+
+  const reg=await navigator.serviceWorker.ready;
+  reg.active.postMessage({time});
+
+  localStorage.setItem("dailyReminder",time);
+  alert("Your gentle reminder is set 💕");
+}
+</script>
+</body>
+</html>

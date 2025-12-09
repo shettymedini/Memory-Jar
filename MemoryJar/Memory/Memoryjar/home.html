@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Memory Jar ✨</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Caveat:wght@600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="stle2.css" />
+</head>
+<body>
+  <a href="i.html" class="home-icon">🏠</a>
+
+
+  <button id="themeToggle" class="theme-toggle">☀</button>
+
+  <div class="bg-blur"></div>
+  <div class="bg-blur bg-blur-2"></div>
+
+  <main class="app-shell">
+    <section class="jar-card">
+
+      <header class="app-header">
+        <div class="title-block">
+          <h1>Memory Jar</h1>
+          <p class="subtitle">Drop in one tiny happy moment a day 🌷</p>
+        </div>
+        <div class="day-pill">
+          <span id="today-label"></span>
+        </div>
+      </header>
+
+      <section class="jar-visual">
+        <div class="jar-outline">
+          <div class="jar-neck"></div>
+          <div class="jar-body">
+            <div class="jar-glow"></div>
+
+            <div class="jar-note jar-note-1">✨</div>
+            <div class="jar-note jar-note-2">💌</div>
+            <div class="jar-note jar-note-3">🌸</div>
+
+            <div id="jar-notes-layer" class="jar-notes-layer"></div>
+          </div>
+          <div class="jar-label">for future you ♡</div>
+        </div>
+      </section>
+
+      <section class="input-section">
+        <form id="memory-form">
+          <label for="memory-input" class="input-label">
+            What made you smile today?
+          </label>
+
+          <div class="textarea-wrapper">
+            <textarea
+              id="memory-input"
+              maxlength="140"
+              placeholder="e.g. ‘Sunset on the way home, sky was pink and orange ☁’"
+            ></textarea>
+
+            <div class="textarea-footer">
+              <span class="hint">Keep it short & sweet</span>
+              <span id="char-count">140</span>
+            </div>
+          </div>
+
+          <!-- ⭐ IMAGE INPUT -->
+        <label for="memory-image" class="btn img-btn">📸 Add a picture</label>
+        <input type="file" id="memory-image" accept="image/*" class="img-input-hidden" />
+
+
+          <button type="submit" class="btn primary-btn">
+            Add to jar 🍯
+          </button>
+        </form>
+      </section>
+
+      <section class="actions-section">
+        <button id="pick-memory" class="btn ghost-btn">
+          Pull a random memory 🎲
+        </button>
+      </section>
+
+      <section class="list-section">
+        <div class="list-header">
+          <h2>Your little archive</h2>
+          <span id="memory-count" class="pill">0 memories</span>
+        </div>
+        <ul id="memory-list" class="memory-list"></ul>
+      </section>
+
+    </section>
+  </main>
+
+  <div id="memory-modal" class="modal">
+    <div class="modal-inner">
+      <button id="close-modal" class="close-btn">&times;</button>
+      <p class="modal-title">You pulled a memory ✨</p>
+
+      <p id="modal-text" class="modal-text"></p>
+
+      <!-- ⭐ MODAL IMAGE -->
+      <img id="modal-image" class="modal-image" style="display:none;" />
+
+      <p id="modal-date" class="modal-date"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

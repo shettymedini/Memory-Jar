@@ -1,0 +1,127 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url("image.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: 'Dancing Script', cursive;
+}
+
+/* Dropdown */
+.dropdown {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.dropbtn {
+    background-color: #6b8f71;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 15px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #6b8f71;
+    border-radius: 15px;
+    min-width: 150px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a {
+    color: #fff;
+    padding: 12px 14px;
+    text-decoration: none;
+    display: block;
+    font-family: 'Dancing Script', cursive;
+}
+
+.dropdown-content a:hover {
+    background-color: #557a5a;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Main Content */
+.container {
+    text-align: center;
+    margin-top: 120px;
+}
+
+/* Hello Text */
+.hello {
+    font-family: 'Cinzel Decorative', cursive;
+    color: #6b8f71;
+    font-size: 85px;
+    margin: 0;
+}
+
+/* Quote under Hello */
+.quote {
+    font-size: 28px;
+    color: #6b8f71;
+    margin-top: -10px;
+    margin-bottom: 40px;
+}
+
+/* Cute Buttons */
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    margin-top: 40px;
+}
+.cute-btn i {
+    color: #ffb3d9;             /* pastel pink */
+    margin-right: 8px;
+    font-size: 20px;
+    filter: drop-shadow(0 0 4px #ffd6e8);
+    transition: 0.3s;
+}
+
+.cute-btn:hover i {
+    color: #ff8ac6;
+    transform: scale(1.2);
+}
+
+
+.cute-btn {
+    background-color: #6b8f71;
+    color: white;
+    width: 140px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 16px;
+    font-size: 18px;
+    font-family: "Cinzel Decorative", cursive;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.cute-btn i {
+    font-size: 18px;
+}
+
+.cute-btn:hover {
+    transform: scale(1.06);
+    filter: brightness(1.18);
+}
+
+.cute-btn:hover {
+    transform: scale(1.07);
+    filter: brightness(1.18);
+}

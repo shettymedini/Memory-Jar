@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calm Dream Universe – Medini’s Portal</title>
+
+<!-- Aesthetic Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+<style>
+/* ---------- ROOT VARIABLES (Dream Universe Default) ---------- */
+:root {
+  --bg1: #c9a3d8;
+  --bg2: #bfa7e6;
+  --accent: #ff9ad5;
+  --accent-soft: rgba(255, 154, 213, 0.22);
+  --accent-2: #b5b4ff;
+  --card-bg: rgba(18, 20, 40, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --text-main: #fdf7ff;
+  --text-soft: #f4e6ff;
+  --danger-soft: rgba(255, 171, 171, 0.16);
+  --success-soft: rgba(190, 255, 219, 0.16);
+  --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+.home-icon {
+  position: fixed;
+  bottom: 16px;     /* distance from bottom */
+  right: 16px;      /* distance from right */
+  font-size: 10px;
+  line-height: 1;   /* prevents emoji overlap */
+  text-decoration: none;
+  z-index: 1000;
+}
+
+.home-icon:hover {
+  transform: scale(1.2);
+}
+
+
+/* ---------- THEME OVERRIDES ---------- */
+body[data-theme="dream-pink"] {
+  --bg1: #ffd6f2;
+  --bg2: #f8a8e8;
+  --accent: #ff7cc8;
+  --accent-soft: rgba(255, 166, 214, 0.4);
+  --accent-2: #ffe3ff;
+  --card-bg: rgba(255, 255, 255, 0.66);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --text-main: #60234d;
+  --text-soft: #7f3c67;
+}
+body[data-theme="butterfly"] {
+  --bg1: #2a153e;
+  --bg2: #5b31a3;
+  --accent: #f8b4ff;
+  --accent-soft: rgba(227, 182, 255, 0.42);
+  --accent-2: #b6ffe0;
+  --card-bg: rgba(24, 8, 54, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.4);
+}
+body[data-theme="pastel-cloud"] {
+  --bg1: #cce4ff;
+  --bg2: #f0d6ff;
+  --accent: #86b9ff;
+  --accent-soft: rgba(134, 185, 255, 0.4);
+  --accent-2: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.8);
+  --text-main: #22324a;
+  --text-soft: #495978;
+}
+body[data-theme="floral"] {
+  --bg1: #f6f3ea;
+  --bg2: #f0dbc8;
+  --accent: #ff9e7c;
+  --accent-soft: rgba(255, 177, 140, 0.32);
+  --accent-2: #8fd8b1;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(204, 162, 120, 0.46);
+  --text-main: #4c3525;
+  --text-soft: #7b5b43;
+}
+body[data-theme="galaxy"] {
+  --bg1: #02010a;
+  --bg2: #220a3f;
+  --accent: #ff9f7b;
+  --accent-soft: rgba(255, 159, 123, 0.32);
+  --accent-2: #ffc4f7;
+  --card-bg: rgba(5, 7, 30, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.2);
+}
+body[data-theme="sunshine"] {
+  --bg1: #fff4c3;
+  --bg2: #ffd46c;
+  --accent: #ff9d3b;
+  --accent-soft: rgba(255, 203, 135, 0.45);
+  --accent-2: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.9);
+  --text-main: #5a3d09;
+  --text-soft: #7b5620;
+}
+
+/* ---------- GLOBAL RESET ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: radial-gradient(circle at top left, var(--bg2), var(--bg1) 40%, #050609 100%);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* ---------- BACKGROUND MAGIC ---------- */
+.universe-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -2;
+  background: radial-gradient(circle at 10% 0%, rgba(255, 162, 216, 0.35), transparent 60%),
+              radial-gradient(circle at 90% 0%, rgba(182, 206, 255, 0.35), transparent 55%),
+              radial-gradient(circle at 50% 80%, rgba(102, 255, 204, 0.18), transparent 60%);
+}
+
+.gradient-orbit {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  left: -50%;
+  top: -60%;
+  background: conic-gradient(
+    from 120deg,
+    rgba(255, 189, 216, 0.14),
+    rgba(189, 212, 255, 0.14),
+    rgba(194, 255, 240, 0.18),
+    rgba(255, 222, 196, 0.2),
+    rgba(255, 189, 216, 0.14)
+  );
+  filter: blur(40px);
+  animation: orbit 40s linear infinite;
+  opacity: 0.9;
+}
+
+@keyframes orbit {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -5%, 0) rotate(180deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(360deg); }
+}
+
+.particle-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+/* Each particle */
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff, rgba(255, 255, 255, 0));
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  animation: floatUp 12s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(20vh) scale(0.4);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-120vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Floating butterflies (emoji magic) */
+.butterfly-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.butterfly {
+  position: absolute;
+  font-size: 20px;
+  animation: flutter 14s ease-in-out infinite;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+}
+
+@keyframes flutter {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25% { transform: translate3d(40px, -80px, 0) rotate(12deg); }
+  50% { transform: translate3d(-10px, -160px, 0) rotate(-10deg); }
+  75% { transform: translate3d(30px, -240px, 0) rotate(6deg); }
+  100% { transform: translate3d(0, -320px, 0) rotate(0deg); opacity: 0; }
+}
+
+/* ---------- MAIN LAYOUT ---------- */
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  padding: 20px 16px 32px;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.app-inner {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  backdrop-filter: blur(24px);
+}
+
+/* ---------- HEADER ---------- */
+.app-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 188, 222, 0.4), rgba(188, 206, 255, 0.4));
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 20px rgba(255, 202, 245, 0.7);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.badge span {
+  font-size: 13px;
+}
+
+.app-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.app-title h1 {
+  font-weight: 600;
+  font-size: clamp(26px, 3.3vw, 32px);
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 24px rgba(0, 0, 0, 0.4);
+}
+
+.app-title .script {
+  font-family: "Great Vibes", cursive;
+  font-size: clamp(26px, 3.4vw, 34px);
+  letter-spacing: 0.06em;
+}
+
+.app-subtitle {
+  font-size: 13px;
+  max-width: 520px;
+  color: var(--text-soft);
+  opacity: 0.88;
+}
+
+/* ---------- THEME SWITCHER ---------- */
+.theme-switcher {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.theme-tag {
+  font-size: 11px;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.theme-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.theme-btn {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(12, 12, 20, 0.52);
+  border-radius: 999px;
+  padding: 6px 11px;
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--text-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  backdrop-filter: blur(18px);
+  transition: all 0.2s ease-out;
+}
+
+.theme-btn .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #fff, var(--accent));
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.76);
+}
+
+.theme-btn:hover {
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26);
+}
+
+.theme-btn.active {
+  background: linear-gradient(125deg, var(--accent), var(--accent-2));
+  color: #2a1030;
+  border-color: transparent;
+}
+
+/* ---------- MAIN GRID ---------- */
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* ---------- GLASS CARDS ---------- */
+.card {
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), var(--card-bg));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-soft);
+  padding: 18px 18px 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  opacity: 0.12;
+  background:
+    radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(circle at 100% 0, rgba(255, 207, 255, 0.6), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(133, 255, 214, 0.6), transparent 60%);
+  filter: blur(12px);
+  z-index: -2;
+}
+
+/* ---------- LEFT: Calm Command Center ---------- */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.card-title {
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.95;
+}
+
+.card-subtitle {
+  font-size: 11px;
+  opacity: 0.78;
+  color: var(--text-soft);
+}
+
+.pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tab-btn {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 10px;
+  font-size: 11px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-soft);
+  backdrop-filter: blur(14px);
+  transition: all 0.18s ease-out;
+}
+
+.tab-btn span.icon {
+  font-size: 12px;
+}
+
+.tab-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.tab-btn.active {
+  background: linear-gradient(130deg, var(--accent), var(--accent-2));
+  color: #2b0f3a;
+  border-color: transparent;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+}
+
+/* Content Area */
+.tab-content {
+  margin-top: 6px;
+  border-radius: 18px;
+  padding: 10px 12px 4px;
+  background: rgba(5, 6, 14, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Breathe tab layout */
+.breathe-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.breath-orb-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Breathing Orb */
+.breath-orb {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 20%, #fff, var(--accent-2) 30%, var(--accent) 70%);
+  box-shadow:
+    0 0 40px rgba(255, 188, 255, 0.9),
+    0 0 120px rgba(170, 224, 255, 0.9);
+  position: relative;
+  overflow: hidden;
+  animation: orbBreath 9s ease-in-out infinite;
+}
+
+.breath-orb::before {
+  content: "";
+  position: absolute;
+  width: 140%;
+  height: 140%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5), transparent 65%);
+  transform: translate(-10%, -20%);
+  mix-blend-mode: screen;
+}
+
+@keyframes orbBreath {
+  0% { transform: scale(0.85); }
+  25% { transform: scale(1.02); }
+  50% { transform: scale(1.12); }
+  75% { transform: scale(0.96); }
+  100% { transform: scale(0.85); }
+}
+
+.breath-label {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.breath-phase {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Steps / text */
+.breath-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.step-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.step-chip {
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Buttons */
+.primary-btn {
+  margin-top: 10px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: linear-gradient(125deg, var(--accent), var(--accent-2));
+  border: none;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #2b1032;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 20px 36px rgba(0, 0, 0, 0.5);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+/* Calm list styles */
+.calm-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.calm-item {
+  border-radius: 12px;
+  padding: 6px 8px;
+  font-size: 11px;
+  background: rgba(21, 25, 48, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.calm-item span.icon {
+  margin-top: 1px;
+}
+
+/* ---------- RIGHT: Random Calm + Mini Games ---------- */
+.card-soft-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.random-box {
+  border-radius: 18px;
+  padding: 10px 10px 8px;
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.19), transparent 60%),
+              rgba(3, 4, 15, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.random-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.random-label {
+  opacity: 0.75;
+  min-width: 72px;
+}
+
+/* Mini game area */
+.game-card {
+  margin-top: 10px;
+  border-radius: 16px;
+  padding: 8px 9px;
+  background: rgba(3, 4, 20, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 11px;
+}
+
+.star-field {
+  margin-top: 6px;
+  position: relative;
+  height: 120px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.16), transparent 60%),
+              radial-gradient(circle at 90% 90%, rgba(255, 255, 255, 0.16), transparent 60%),
+              rgba(0, 0, 0, 0.68);
+  cursor: pointer;
+}
+
+.star {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff, #ffd6f8);
+  box-shadow: 0 0 12px rgba(255, 245, 206, 0.9);
+  animation: twinkle 1.1s ease-out forwards;
+}
+
+@keyframes twinkle {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  40% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 6px;
+  gap: 8px;
+}
+
+.game-score {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+/* ---------- JOURNAL / AFFIRM CARD ---------- */
+.journal-card {
+  margin-top: 10px;
+  border-radius: 16px;
+  padding: 8px 9px;
+  background: rgba(4, 5, 19, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  gap: 5px;
+  font-size: 11px;
+}
+
+.journal-textarea {
+  width: 100%;
+  min-height: 70px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(2, 2, 10, 0.8);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 11px;
+  resize: vertical;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 880px) {
+  .main-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 14px 10px 26px;
+  }
+
+  .card {
+    padding: 14px 12px 13px;
+  }
+
+  .breathe-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .breath-orb {
+    width: 110px;
+    height: 110px;
+  }
+}
+</style>
+</head>
+<body data-theme="dream-universe">
+<div class="universe-bg">
+  <div class="gradient-orbit"></div>
+  <div class="particle-layer" id="particleLayer"></div>
+</div>
+<div class="butterfly-layer" id="butterflyLayer"></div>
+
+<div class="app-shell">
+  <div class="app-inner">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="badge">
+        <span>🌌 Calm Universe Portal</span> 
+      </div>
+
+      <div class="app-title">
+        <h1>Calm Your Brain After a Stressful Day</h1>
+        <div class="script">– gentle, dreamy reset</div>
+      </div>
+
+     
+
+      <div>
+        <div class="theme-switcher">
+          <span class="theme-tag">Base Aesthetic:</span>
+          <div class="theme-buttons">
+            <button class="theme-btn active" data-theme="dream-universe">
+              <span class="dot"></span> Dream Universe
+            </button>
+           
+            <button class="theme-btn" data-theme="butterfly">
+              <span class="dot"></span> Butterfly Realm
+            </button>
+          
+            <button class="theme-btn" data-theme="galaxy">
+              <span class="dot"></span> Dark Galaxy
+            </button>
+            
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="main-grid">
+      <!-- LEFT: Calm Command Center -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Calm Command Center</div>
+            <div class="card-subtitle">Choose how you want to reset your brain right now.</div>
+          </div>
+          <div class="pill">
+            <span>🫧</span> Soft mode on
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="breathe">
+            <span class="icon">🫁</span> Breathe
+          </button>
+          <button class="tab-btn" data-tab="activities">
+            <span class="icon">🌸</span> Cozy Rituals
+          </button>
+          <button class="tab-btn" data-tab="focus">
+            <span class="icon">🎧</span> Focus Bubble
+          </button>
+          <button class="tab-btn" data-tab="reset">
+            <span class="icon">🕊️</span> Brain Reset
+          </button>
+        </div>
+        <a href="i.html" class="home-icon">🏠</a>
+
+
+        <div class="tab-content">
+          <!-- Breathe Tab -->
+          <div class="tab-panel" data-panel="breathe">
+            <div class="breathe-layout">
+              <div class="breath-orb-wrap">
+                <div class="breath-orb" id="breathOrb"></div>
+                <div class="breath-label">Follow the orb</div>
+                <div class="breath-phase" id="breathPhase">Inhale… 4 counts</div>
+              </div>
+              <div class="breath-steps">
+                <div><b>Box Breathing (4–4–4–4)</b></div>
+                <div class="step-chip-row">
+                  <span class="step-chip">Inhale · 4</span>
+                  <span class="step-chip">Hold · 4</span>
+                  <span class="step-chip">Exhale · 4</span>
+                  <span class="step-chip">Hold · 4</span>
+                </div>
+                <p>
+                  Breathe softly through your nose. Relax your jaw, drop your shoulders,
+                  and imagine your thoughts floating away like tiny pastel clouds.
+                </p>
+                <button class="primary-btn" id="breathStartBtn">
+                  <span>▶</span> Start / Sync Breath
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activities Tab -->
+          <div class="tab-panel" data-panel="activities" style="display:none;">
+            <div class="calm-list" id="activityList"></div>
+            <button class="primary-btn" id="shuffleActivitiesBtn" style="margin-top:8px;">
+              <span>🔀</span> Shuffle calming rituals
+            </button>
+          </div>
+
+          <!-- Focus Tab -->
+          <div class="tab-panel" data-panel="focus" style="display:none;">
+            <div class="calm-list" id="focusList"></div>
+            <button class="primary-btn" id="shuffleFocusBtn" style="margin-top:8px;">
+              <span>🌙</span> New focus bubble
+            </button>
+          </div>
+
+          <!-- Reset Tab -->
+          <div class="tab-panel" data-panel="reset" style="display:none;">
+            <div class="calm-list" id="resetList"></div>
+            <button class="primary-btn" id="shuffleResetBtn" style="margin-top:8px;">
+              <span>✨</span> Another brain reset idea
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: Random Calm Generator + Mini Game + Journal -->
+      <section class="card">
+        <div class="card-soft-header">
+          <div>
+            <div class="card-title">Random Calm Combo</div>
+            <div class="card-subtitle">One button. Your whole mini-evening plan generated.</div>
+          </div>
+          <button class="primary-btn" id="randomCalmBtn">
+            <span>🎲</span> Generate
+          </button>
+        </div>
+
+        <div class="random-box">
+          <div class="random-row">
+            <div class="random-label">Activity:</div>
+            <div id="randomActivity">Tap generate to get a soft, cozy ritual.</div>
+          </div>
+          <div class="random-row">
+            <div class="random-label">Mini game:</div>
+            <div id="randomGame">You’ll get a tiny playful task to reset your mood.</div>
+          </div>
+          <div class="random-row">
+            <div class="random-label">Affirmation:</div>
+            <div id="randomAffirmation">A gentle sentence to tell your brain “we’re safe now”.</div>
+          </div>
+        </div>
+
+        <!-- Mini game: Catch the Soft Stars -->
+        <div class="game-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div><b>Catch the Soft Stars</b> ✨</div>
+            <button class="primary-btn" id="startGameBtn" style="padding:4px 10px;font-size:10px;box-shadow:none;">
+              <span>⭐</span> Start
+            </button>
+          </div>
+          <p style="margin-top:4px;">
+            Tap on stars before they fade. Don’t think about your day, just tap softly and watch the glow.
+          </p>
+          <div class="star-field" id="starField"></div>
+          <div class="game-footer">
+            <div class="game-score">
+              Score: <span id="starScore">0</span> · Best: <span id="starBest">0</span>
+            </div>
+            <div style="font-size:10px;opacity:0.7;">
+              Tip: Imagine each star is one stressful thought dissolving.
+            </div>
+          </div>
+        </div>
+
+        <!-- Journal + Affirm zone -->
+        <div class="journal-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div><b>Brain Dump Corner</b> 🕯️</div>
+            <button class="primary-btn" id="newPromptBtn" style="padding:4px 10px;font-size:10px;box-shadow:none;">
+              <span>📝</span> New prompt
+            </button>
+          </div>
+          <div id="journalPrompt" style="font-size:11px;opacity:0.9;margin-top:4px;">
+            Write one paragraph about what made today heavy, and then one sentence about what you need tonight.
+          </div>
+          <textarea class="journal-textarea" placeholder="Type everything out. No filter. This is just for you."></textarea>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------------------- UTILS ---------------------- */
+function randomFrom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+/* ---------------------- BACKGROUND PARTICLES ---------------------- */
+(function createParticles() {
+  const layer = document.getElementById("particleLayer");
+  const butterflyLayer = document.getElementById("butterflyLayer");
+  const particleCount = 32;
+  for (let i = 0; i < particleCount; i++) {
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    const left = Math.random() * 100;
+    const delay = Math.random() * 12;
+    const dur = 10 + Math.random() * 12;
+    s.style.left = left + "vw";
+    s.style.animationDelay = delay + "s";
+    s.style.animationDuration = dur + "s";
+    layer.appendChild(s);
+  }
+
+  const butterflies = ["🦋", "🪽", "🦋", "🦋"];
+  for (let i = 0; i < 6; i++) {
+    const b = document.createElement("div");
+    b.className = "butterfly";
+    b.textContent = randomFrom(butterflies);
+    b.style.left = Math.random() * 100 + "vw";
+    b.style.bottom = Math.random() * 30 + "vh";
+    b.style.animationDelay = Math.random() * 12 + "s";
+    butterflyLayer.appendChild(b);
+  }
+})();
+
+/* ---------------------- THEME SWITCHER ---------------------- */
+const themeBtns = document.querySelectorAll(".theme-btn");
+themeBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const theme = btn.getAttribute("data-theme");
+    document.body.setAttribute("data-theme", theme);
+
+    themeBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  });
+});
+
+/* ---------------------- TAB SWITCHING ---------------------- */
+const tabBtns = document.querySelectorAll(".tab-btn");
+const tabPanels = document.querySelectorAll(".tab-panel");
+
+tabBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.getAttribute("data-tab");
+
+    tabBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    tabPanels.forEach(panel => {
+      panel.style.display = panel.getAttribute("data-panel") === target ? "block" : "none";
+    });
+  });
+});
+
+/* ---------------------- BREATHING GUIDER ---------------------- */
+const breathPhaseEl = document.getElementById("breathPhase");
+const breathStartBtn = document.getElementById("breathStartBtn");
+
+let breathInterval = null;
+const breathPhases = [
+  { text: "Inhale… 4 counts", duration: 4000 },
+  { text: "Hold… 4 counts", duration: 4000 },
+  { text: "Exhale… 4 counts", duration: 4000 },
+  { text: "Hold softly… 4 counts", duration: 4000 }
+];
+
+breathStartBtn.addEventListener("click", () => {
+  if (breathInterval) {
+    clearInterval(breathInterval);
+    breathInterval = null;
+  }
+  let index = 0;
+  breathPhaseEl.textContent = breathPhases[0].text;
+
+  breathInterval = setInterval(() => {
+    index = (index + 1) % breathPhases.length;
+    breathPhaseEl.textContent = breathPhases[index].text;
+  }, 4000);
+});
+
+/* ---------------------- CALM DATA ---------------------- */
+const activitiesData = [
+  { icon: "🫧", text: "Take a warm shower and imagine the stress of today literally sliding off your skin." },
+  { icon: "🕯️", text: "Light a candle or use phone flashlight + tissue as a fake candle and stare at the glow for 2 minutes." },
+  { icon: "🍵", text: "Make a small drink (tea / water / milk) and sip slowly while doing nothing else." },
+  { icon: "📵", text: "Put your phone on airplane mode for 15 minutes and lie down with gentle music." },
+  { icon: "💆‍♀️", text: "Do a 2-minute face massage: jaw, temples, eyebrows, back of neck." },
+  { icon: "🌸", text: "Clean just one tiny corner of your room (desk or pillow area) and make it look cute." },
+  { icon: "🧸", text: "Hug a pillow / teddy and breathe deeply for 5 cycles." },
+  { icon: "🎨", text: "Doodle random shapes and color them in. No art skills. Just vibes." }
+];
+
+const focusData = [
+  { icon: "🎧", text: "Put on one calm playlist and do only one task: folding clothes, journaling, or sorting your bag." },
+  { icon: "🔕", text: "Mute all notifications for 20 minutes and focus on just finishing 1 easy thing." },
+  { icon: "📚", text: "Read 3 pages of any book or article with your phone kept face down." },
+  { icon: "🖥️", text: "Close extra tabs and keep only: this page, and one tab needed for your current task." },
+  { icon: "🌫️", text: "Use this portal as 'focus bubble': Breathe for 3 cycles, then start your smallest pending task." }
+];
+
+const resetData = [
+  { icon: "🕊️", text: "Tell yourself: 'I survived today. That is enough. Tomorrow is not my problem yet.'" },
+  { icon: "🧠", text: "Write down just 3 worries from today. Then write one line under each: 'Not my job tonight.' " },
+  { icon: "🌙", text: "Switch all overhead lights to the softest mode you have. Let your brain see 'night mode'." },
+  { icon: "💌", text: "Send one kind message to someone or to yourself (in your notes). Shift brain to kindness mode." },
+  { icon: "💤", text: "Choose a 'bedtime for tonight' and protect it like a meeting with yourself." }
+];
+
+const randomActivities = [
+  "Create a 15-minute 'mini spa': dim lights, one song on loop, gentle stretches.",
+  "Change into your softest clothes and sit by a window for 3 minutes with no phone.",
+  "Write a single paragraph about something that made you smile this week.",
+  "Clean your pillow, smooth your bedsheet, and make your sleep corner feel like a safe nest.",
+  "Put your phone away and listen to an instrumental track with eyes closed."
+];
+
+const randomGames = [
+  "Play 'Catch the Soft Stars' and see how many you can tap in 30 seconds.",
+  "Do a 'treasure hunt' in your room: find 3 objects that make you feel calm.",
+  "Set a 3-minute timer and try to balance something light (like a pillow) on your head without dropping.",
+  "Close your eyes and see how many sounds you can notice in 1 minute.",
+  "Walk slowly around your room and touch 5 different textures."
+];
+
+const affirmations = [
+  "I don’t have to fix everything tonight. Resting is productive.",
+  "Today was heavy, but I am allowed to feel soft now.",
+  "My worth is not decided by one stressful day.",
+  "I am safe right now. This moment is just for me.",
+  "I can let this day end. I can start again tomorrow.",
+  "I am doing my best, and my best is enough for today."
+];
+
+const journalPrompts = [
+  "Brain dump everything that annoyed or stressed you today. Then underline 3 things you can release for tonight.",
+  "Write a letter to 'Tonight Me' from 'Future Me' who already survived this week.",
+  "List 5 tiny good things from today (even super small). How did they make you feel, even for a second?",
+  "Describe your perfect peaceful evening in detail. What parts of that can you steal and use tonight?",
+  "Write about one thing you’re proud of yourself for, even if it feels silly."
+];
+
+/* ---------------------- FILL CALM LISTS ---------------------- */
+function fillList(el, data, count = 4) {
+  el.innerHTML = "";
+  const shuffled = [...data].sort(() => Math.random() - 0.5).slice(0, count);
+  shuffled.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "calm-item";
+    div.innerHTML = `
+      <span class="icon">${item.icon}</span>
+      <div>${item.text}</div>
+    `;
+    el.appendChild(div);
+  });
+}
+
+const activityList = document.getElementById("activityList");
+const focusList = document.getElementById("focusList");
+const resetList = document.getElementById("resetList");
+
+fillList(activityList, activitiesData, 4);
+fillList(focusList, focusData, 4);
+fillList(resetList, resetData, 3);
+
+document.getElementById("shuffleActivitiesBtn").addEventListener("click", () => {
+  fillList(activityList, activitiesData, 4);
+});
+document.getElementById("shuffleFocusBtn").addEventListener("click", () => {
+  fillList(focusList, focusData, 4);
+});
+document.getElementById("shuffleResetBtn").addEventListener("click", () => {
+  fillList(resetList, resetData, 3);
+});
+
+/* ---------------------- RANDOM CALM GENERATOR ---------------------- */
+const randomActivityEl = document.getElementById("randomActivity");
+const randomGameEl = document.getElementById("randomGame");
+const randomAffirmEl = document.getElementById("randomAffirmation");
+const randomBtn = document.getElementById("randomCalmBtn");
+
+function generateRandomCalm() {
+  randomActivityEl.textContent = randomFrom(randomActivities);
+  randomGameEl.textContent = randomFrom(randomGames);
+  randomAffirmEl.textContent = randomFrom(affirmations);
+}
+
+randomBtn.addEventListener("click", generateRandomCalm);
+
+/* ---------------------- CATCH THE SOFT STARS GAME ---------------------- */
+const starField = document.getElementById("starField");
+const startGameBtn = document.getElementById("startGameBtn");
+const starScoreEl = document.getElementById("starScore");
+const starBestEl = document.getElementById("starBest");
+
+let starScore = 0;
+let starBest = 0;
+let gameActive = false;
+let starTimer = null;
+
+function spawnStar() {
+  if (!gameActive) return;
+  const star = document.createElement("div");
+  star.className = "star";
+
+  const rect = starField.getBoundingClientRect();
+  const size = 10 + Math.random() * 10;
+  const x = Math.random() * (rect.width - size);
+  const y = Math.random() * (rect.height - size);
+
+  star.style.width = size + "px";
+  star.style.height = size + "px";
+  star.style.left = x + "px";
+  star.style.top = y + "px";
+
+  star.addEventListener("click", () => {
+    starScore++;
+    if (starScore > starBest) {
+      starBest = starScore;
+      starBestEl.textContent = starBest;
+    }
+    starScoreEl.textContent = starScore;
+    star.remove();
+  });
+
+  starField.appendChild(star);
+
+  setTimeout(() => {
+    star.remove();
+  }, 1100);
+}
+
+function startGame() {
+  gameActive = true;
+  starScore = 0;
+  starScoreEl.textContent = "0";
+  starTimer && clearInterval(starTimer);
+  starField.innerHTML = "";
+
+  let timeLeft = 30;
+  startGameBtn.textContent = "30s";
+  startGameBtn.disabled = true;
+
+  starTimer = setInterval(() => {
+    spawnStar();
+    timeLeft--;
+    startGameBtn.textContent = timeLeft + "s";
+
+    if (timeLeft <= 0) {
+      clearInterval(starTimer);
+      gameActive = false;
+      startGameBtn.disabled = false;
+      startGameBtn.textContent = "Replay";
+    }
+  }, 700);
+}
+
+startGameBtn.addEventListener("click", startGame);
+
+/* ---------------------- JOURNAL PROMPT ---------------------- */
+const journalPromptEl = document.getElementById("journalPrompt");
+document.getElementById("newPromptBtn").addEventListener("click", () => {
+  journalPromptEl.textContent = randomFrom(journalPrompts);
+});
+</script>
+</body>
+</html>
